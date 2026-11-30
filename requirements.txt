@@ -1,0 +1,10 @@
+fastapi>=0.110,<0.116
+uvicorn>=0.30,<0.35
+sqlmodel>=0.0.21,<0.0.25
+pydantic>=2.7,<2.12
+pyjwt>=2.8,<3
+pwdlib[argon2]>=0.2,<0.4
+python-multipart>=0.0.9,<0.1
+streamlit>=1.49,<1.51
+requests>=2.31,<3
+pandas>=2.0,<3
