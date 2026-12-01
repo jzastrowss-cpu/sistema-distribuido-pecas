@@ -88,26 +88,51 @@ inclui `id`, os campos enviados e o `valor_total` calculado.
 
 ## Instalação e execução
 
-Na raiz do projeto, crie e ative um ambiente virtual e instale as dependências:
+Clone o repositório público e entre na pasta do projeto:
+
+```bash
+git clone https://github.com/jzastrowss-cpu/sistema-distribuido-pecas.git
+cd sistema-distribuido-pecas
+```
+
+É necessário ter Python 3.9 ou superior instalado. Crie o ambiente virtual e instale as
+dependências conforme o sistema operacional.
+
+### Windows (PowerShell)
+
+```powershell
+py -3.9 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Se o PowerShell bloquear a ativação do ambiente, abra o terminal usando o Python da pasta
+`.venv` sem ativá-lo:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### macOS
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-No Windows PowerShell, ative o ambiente com:
+Mantenha dois terminais abertos na pasta do projeto. Com o ambiente virtual ativado em ambos,
+inicie os serviços abaixo. Se não ativar o ambiente, use os executáveis diretamente:
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Mantenha dois terminais com o ambiente virtual ativado.
+| Sistema | Backend | Frontend |
+|---|---|---|
+| Windows | `.venv\Scripts\python.exe -m uvicorn backend_fastapi:app --reload` | `.venv\Scripts\python.exe -m streamlit run frontend_streamlit.py` |
+| macOS | `.venv/bin/python -m uvicorn backend_fastapi:app --reload` | `.venv/bin/python -m streamlit run frontend_streamlit.py` |
 
 **Terminal 1 — backend:**
 
 ```bash
-uvicorn backend_fastapi:app --reload
+python -m uvicorn backend_fastapi:app --reload
 ```
 
 A API ficará disponível em <http://127.0.0.1:8000>; a documentação interativa fica em
@@ -116,11 +141,16 @@ A API ficará disponível em <http://127.0.0.1:8000>; a documentação interativ
 **Terminal 2 — frontend:**
 
 ```bash
-streamlit run frontend_streamlit.py
+python -m streamlit run frontend_streamlit.py
 ```
 
 O painel ficará disponível em <http://localhost:8501>. O frontend usa por padrão
 `http://127.0.0.1:8000` como endereço da API.
+
+> O repositório do GitHub disponibiliza o código e estas instruções; ele não hospeda uma
+> instância online da aplicação. Para avaliar o sistema interativamente, execute os dois
+> serviços no computador local conforme os passos acima. O painel e a API serão acessíveis
+> nesse computador pelas URLs locais indicadas.
 
 ## Credenciais de acesso
 
